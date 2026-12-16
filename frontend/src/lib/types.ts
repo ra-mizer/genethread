@@ -15,6 +15,21 @@ export interface User {
   archive_days?: number
 }
 
+/** A user as seen by site managers in User Management (/users/). */
+export interface ManagedUser {
+  id: string
+  username: string
+  first_name: string
+  last_name: string
+  email: string
+  role: 'user' | 'manager'
+  is_active: boolean
+  is_manager: boolean
+  date_joined: string
+  last_login: string | null
+  pending_password_request: boolean
+}
+
 export interface RecordRef {
   kind: Kind
   id: string

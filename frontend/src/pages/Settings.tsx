@@ -2,16 +2,17 @@ import { useState } from 'react'
 import { api } from '../lib/api'
 import { useAuth } from '../lib/auth'
 import { useApi } from '../lib/hooks'
-import type { Report } from '../lib/types'
+import type { ManagedUser, Report } from '../lib/types'
 import { fmtDate } from '../lib/format'
 import { PdfPreview } from '../components/Printing'
 import { Btn, ErrorText, SectionTitle } from '../components/ui'
+import { UserDialog, UserManagement } from '../components/UserManagement'
 
 interface PwRequest { id: string; reason: string; status: string; created_at: string; resolved_at: string | null }
 interface AuditEvent { id: number; timestamp: string; actor: string; action: string; resource_type: string; resource_id: string }
 
 export default function Settings() {
-  const { user } = useAuth()
+  const { user, refresh } = useAuth()
   const requests = useApi<{ results: PwRequest[] } | PwRequest[]>('/auth/password-requests/')
   const spool = useApi<{ results: Report[] }>('/reports/?limit=50')
   const audit = useApi<{ chain_intact: boolean; events: AuditEvent[] }>(user?.is_manager ? '/audit/?limit=40' : null)
@@ -19,6 +20,8 @@ export default function Settings() {
   const [msg, setMsg] = useState('')
   const [error, setError] = useState('')
   const [preview, setPreview] = useState<Report | null>(null)
+  const [editSelf, setEditSelf] = useState(false)
+  const [userListKey, setUserListKey] = useState(0)
   if (!user) return null
   const reqList = Array.isArray(requests.data) ? requests.data : requests.data?.results ?? []
   const pending = reqList.some((r) => r.status === 'pending')
@@ -37,7 +40,7 @@ export default function Settings() {
 
   return (
     <div className="px-8 py-6 max-w-[1100px]">
-      <SectionTitle>Account Information</SectionTitle>
+      <SectionTitle right={user.is_manager && <Btn onClick={() => setEditSelf(true)}>Edit my information</Btn>}>Account Information</SectionTitle>
       <dl className="grid grid-cols-[180px_1fr] gap-y-1.5 text-[14px] pl-4 mb-10">
         <dt className="font-bold">Name</dt><dd>{user.first_name} {user.last_name}</dd>
         <dt className="font-bold">Username</dt><dd>{user.username}</dd>
@@ -59,6 +62,10 @@ export default function Settings() {
         <ul className="pl-4 mb-10 text-[13px] space-y-0.5">
           {reqList.map((r) => <li key={r.id}>{fmtDate(r.created_at)}: <span className="capitalize font-bold">{r.status}</span>{r.reason ? ` (${r.reason})` : ''}</li>)}
         </ul>
+      )}
+
+      {user.is_manager && (
+        <UserManagement key={userListKey} currentUserId={user.id} onSelfUpdated={refresh} />
       )}
 
       <SectionTitle>Print Spool</SectionTitle>
@@ -84,7 +91,8 @@ export default function Settings() {
         <>
           <SectionTitle right={<a href="/admin/" className="link-caps text-[12px] text-gt-blue hover:text-gt-purple">Open site administration →</a>}>Site Manager</SectionTitle>
           <p className="pl-4 text-[13px] mb-3">
-            Manage users, roles and password requests in site administration. Audit chain:{' '}
+            Users, roles and password requests are managed under User Management above; site administration
+            has the full backend. Audit chain:{' '}
             {audit.data ? (audit.data.chain_intact ? <b className="text-gt-blue">intact ✓</b> : <b className="text-gt-red">BROKEN: investigate</b>) : '…'}
           </p>
           <div className="max-h-[360px] overflow-auto border border-gt-lilac">
@@ -97,6 +105,11 @@ export default function Settings() {
             </table>
           </div>
         </>
+      )}
+      {editSelf && (
+        <UserDialog isSelf onClose={() => setEditSelf(false)}
+          user={{ ...user, is_active: true, pending_password_request: false } as ManagedUser}
+          onSaved={() => { setEditSelf(false); refresh(); setUserListKey((k) => k + 1) }} />
       )}
       {preview && <PdfPreview report={preview} onClose={() => { setPreview(null); spool.reload() }} />}
     </div>

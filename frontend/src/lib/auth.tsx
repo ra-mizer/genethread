@@ -7,6 +7,8 @@ interface AuthState {
   loading: boolean
   login: (username: string, password: string) => Promise<void>
   logout: () => Promise<void>
+  /** Re-read the signed-in user (e.g. after editing your own details). */
+  refresh: () => Promise<void>
 }
 
 const AuthContext = createContext<AuthState>(null as unknown as AuthState)
@@ -33,7 +35,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     try { await api('/auth/logout/', { method: 'POST' }) } finally { setUser(null) }
   }, [])
 
-  return <AuthContext.Provider value={{ user, loading, login, logout }}>{children}</AuthContext.Provider>
+  const refresh = useCallback(async () => {
+    setUser(await api<User>('/auth/me/'))
+  }, [])
+
+  return <AuthContext.Provider value={{ user, loading, login, logout, refresh }}>{children}</AuthContext.Provider>
 }
 
 // eslint-disable-next-line react-refresh/only-export-components

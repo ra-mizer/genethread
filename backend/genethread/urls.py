@@ -24,6 +24,7 @@ router.register("trees", TreeViewSet, basename="tree")
 router.register("spreads", SpreadViewSet, basename="spread")
 router.register("reports", ReportViewSet, basename="report")
 router.register("comparisons", ComparisonViewSet, basename="comparison")
+router.register("users", acc.ManagedUserViewSet, basename="user")
 
 api = [
     path("auth/csrf/", acc.CsrfView.as_view()),
