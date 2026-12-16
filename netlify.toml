@@ -1,9 +1,9 @@
 # Netlify deploy for the GeneThread React frontend.
 # The Django API (and its database) runs on Railway.
 #
-# BEFORE YOUR FIRST DEPLOY: replace every "YOUR-BACKEND.up.railway.app" below
-# with your Railway backend's public domain (Railway > service > Settings >
-# Networking > Public Domain). Netlify cannot read environment variables here.
+# Backend: https://genethread-production.up.railway.app (Railway > genethread >
+# Settings > Networking). If that domain ever changes, update the three proxy
+# rules below. Netlify cannot read environment variables in this file.
 #
 # Why proxy instead of calling Railway directly: the app logs in with a Django
 # session cookie + CSRF token and calls /api/v1/... on its own domain. Proxying
@@ -23,20 +23,20 @@
 
 [[redirects]]
   from   = "/api/*"
-  to     = "https://YOUR-BACKEND.up.railway.app/api/:splat"
+  to     = "https://genethread-production.up.railway.app/api/:splat"
   status = 200
   force  = true
 
 [[redirects]]
   from   = "/admin/*"
-  to     = "https://YOUR-BACKEND.up.railway.app/admin/:splat"
+  to     = "https://genethread-production.up.railway.app/admin/:splat"
   status = 200
   force  = true
 
 # Django admin's CSS/JS (collected static files served by the backend)
 [[redirects]]
   from   = "/static/*"
-  to     = "https://YOUR-BACKEND.up.railway.app/static/:splat"
+  to     = "https://genethread-production.up.railway.app/static/:splat"
   status = 200
   force  = true
 

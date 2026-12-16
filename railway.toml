@@ -12,13 +12,16 @@
 # DJANGO_DEBUG defaults to off on Railway; the Railway public domain is allowed automatically.
 
 [deploy]
-# Runs once per deploy, before the new version starts taking traffic.
-preDeployCommand = "cd backend && python manage.py migrate --noinput"
-
-# collectstatic runs at start so the files land in the container that serves them.
-# gthread workers: background jobs (e.g. FASTA indexing) run as threads in the web process,
-# so workers are never recycled by request count.
-startCommand = "cd backend && python manage.py collectstatic --noinput && gunicorn genethread.wsgi --bind 0.0.0.0:$PORT --worker-class gthread --workers 2 --threads 4 --timeout 120 --access-logfile -"
+# Start sequence (each step is safe to repeat on every deploy/restart):
+#  1. migrate      - in the start command, not preDeployCommand: Railway stopped running the
+#                    pre-deploy step for this config file, which left the database without tables.
+#  2. collectstatic - here so the files land in the container that serves them.
+#  3. createsuperuser - ONLY when DJANGO_SUPERUSER_USERNAME and DJANGO_SUPERUSER_PASSWORD are set
+#                    on the service (plus optional DJANGO_SUPERUSER_EMAIL). Creates that site-manager
+#                    account once; skipped if it already exists. Delete the variables afterwards.
+#  4. gunicorn     - gthread workers: background jobs (e.g. FASTA indexing) run as threads in the
+#                    web process, so workers are never recycled by request count.
+startCommand = "cd backend && python manage.py migrate --noinput && python manage.py collectstatic --noinput && if [ -n \"$DJANGO_SUPERUSER_USERNAME\" ] && [ -n \"$DJANGO_SUPERUSER_PASSWORD\" ]; then python manage.py createsuperuser --noinput --email \"${DJANGO_SUPERUSER_EMAIL:-admin@genethread.invalid}\" || echo 'createsuperuser skipped: that user probably exists already'; fi && exec gunicorn genethread.wsgi --bind 0.0.0.0:$PORT --worker-class gthread --workers 2 --threads 4 --timeout 120 --access-logfile -"
 
 healthcheckPath = "/api/v1/auth/csrf/"
 healthcheckTimeout = 120
