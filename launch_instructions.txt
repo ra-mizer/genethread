@@ -135,3 +135,33 @@ To run the stack described in Tech_specs.md instead:
      (-P solo is required on Windows.)
      Optional Terminal 4, SCHEDULER (daily archive purge):
          celery -A genethread beat -l info
+
+
+-------------------------------------------------------------------------------
+DEPLOYING (Railway backend + Netlify frontend)
+-------------------------------------------------------------------------------
+
+Config lives in railway.toml and netlify.toml at the project root.
+
+  1. Railway: New Project > Deploy from GitHub repo (deploy from the repo ROOT).
+     Add a PostgreSQL database to the project. On the backend service set:
+         DATABASE_URL                 ${{Postgres.DATABASE_URL}}
+         DJANGO_SECRET_KEY            <long random string>
+         DJANGO_CSRF_TRUSTED_ORIGINS  https://<your-site>.netlify.app
+     Recommended: add a Volume mounted at /data and set
+         GENETHREAD_MEDIA_ROOT        /data/private_media
+     (otherwise uploaded files are lost on every redeploy).
+     Settings > Networking > Generate Domain. Migrations run automatically on
+     each deploy; debug is off on Railway by default.
+  2. Seed or create accounts once, from Railway's service shell:
+         cd backend && python manage.py createsuperuser
+     (or the seed_* commands for demo data; skip the HG002 FASTA there with
+      seed_demo --skip-sample-index).
+  3. netlify.toml: replace the three YOUR-BACKEND.up.railway.app placeholders
+     with the Railway domain, commit and push.
+  4. Netlify: Add new site > Import from Git > this repo. Build settings come
+     from netlify.toml. Then put the Netlify URL into
+     DJANGO_CSRF_TRUSTED_ORIGINS on Railway if it changed.
+
+  Limit: Netlify's proxy cuts requests off after ~26 seconds, so very large
+  sequence uploads may fail through the Netlify site.
