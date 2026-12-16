@@ -1,0 +1,67 @@
+# Netlify deploy for the GeneThread React frontend.
+# The Django API (and its database) runs on Railway.
+#
+# BEFORE YOUR FIRST DEPLOY: replace every "YOUR-BACKEND.up.railway.app" below
+# with your Railway backend's public domain (Railway > service > Settings >
+# Networking > Public Domain). Netlify cannot read environment variables here.
+#
+# Why proxy instead of calling Railway directly: the app logs in with a Django
+# session cookie + CSRF token and calls /api/v1/... on its own domain. Proxying
+# keeps the browser on one origin (your Netlify site), exactly like the Vite dev
+# proxy does locally, so no CORS or cross-site cookie setup is needed.
+
+[build]
+  base    = "frontend"
+  command = "npm ci && npm run build"
+  publish = "dist"          # relative to base -> frontend/dist
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# --- Django on Railway ------------------------------------------------------
+# Order matters: these must come before the SPA fallback at the bottom.
+
+[[redirects]]
+  from   = "/api/*"
+  to     = "https://YOUR-BACKEND.up.railway.app/api/:splat"
+  status = 200
+  force  = true
+
+[[redirects]]
+  from   = "/admin/*"
+  to     = "https://YOUR-BACKEND.up.railway.app/admin/:splat"
+  status = 200
+  force  = true
+
+# Django admin's CSS/JS (collected static files served by the backend)
+[[redirects]]
+  from   = "/static/*"
+  to     = "https://YOUR-BACKEND.up.railway.app/static/:splat"
+  status = 200
+  force  = true
+
+# --- React Router -----------------------------------------------------------
+# Any other path (e.g. /cases/123) loads the app and lets the router handle it.
+# Real files in dist (assets, fonts, logo.png) are served first because this
+# rule is not forced.
+
+[[redirects]]
+  from   = "/*"
+  to     = "/index.html"
+  status = 200
+
+# --- Headers ----------------------------------------------------------------
+
+# Vite fingerprints everything in /assets, so it can be cached forever.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy        = "same-origin"
+    # SAMEORIGIN (not DENY): Printing.tsx previews PDFs in a same-site iframe
+    X-Frame-Options        = "SAMEORIGIN"
