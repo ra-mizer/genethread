@@ -37,9 +37,10 @@ def env_list(name, default):
 
 
 ALLOWED_HOSTS = env_list("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1")
-CSRF_TRUSTED_ORIGINS = env_list(
+# Browsers send Origin without a trailing slash, so "https://x.netlify.app/" would never match.
+CSRF_TRUSTED_ORIGINS = [o.rstrip("/") for o in env_list(
     "DJANGO_CSRF_TRUSTED_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173"
-)
+)]
 if ON_RAILWAY:
     # The service's own public domain (the Netlify proxy targets it) and Railway's health checker.
     if os.environ.get("RAILWAY_PUBLIC_DOMAIN"):
@@ -100,10 +101,17 @@ TEMPLATES = [
 
 WSGI_APPLICATION = "genethread.wsgi.application"
 
-DATABASES = {
-    "default": dj_database_url.config(
-        default=f"sqlite:///{(BASE_DIR / 'db.sqlite3').as_posix()}", conn_max_age=60
+_db_url = os.environ.get("DATABASE_URL", "").strip()
+if ON_RAILWAY and not _db_url:
+    # Usually a reference variable (${{Postgres.DATABASE_URL}}) that resolved to nothing.
+    from django.core.exceptions import ImproperlyConfigured
+    raise ImproperlyConfigured(
+        "DATABASE_URL is missing or empty on Railway. Set it on this service to a reference to "
+        "your Postgres service's DATABASE_URL (Variables > New Variable > Add Reference)."
     )
+DATABASES = {
+    "default": dj_database_url.parse(_db_url, conn_max_age=60) if _db_url
+    else dj_database_url.parse(f"sqlite:///{(BASE_DIR / 'db.sqlite3').as_posix()}")
 }
 if DATABASES["default"]["ENGINE"].endswith("sqlite3"):
     # IMMEDIATE transactions take the write lock up front so concurrent writers wait
