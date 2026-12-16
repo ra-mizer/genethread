@@ -155,8 +155,11 @@ Config lives in railway.toml and netlify.toml at the project root.
      each deploy; debug is off on Railway by default.
   2. Seed or create accounts once, from Railway's service shell:
          cd backend && python manage.py createsuperuser
-     (or the seed_* commands for demo data; skip the HG002 FASTA there with
-      seed_demo --skip-sample-index).
+     WARNING: seed_demo creates the DEVELOPMENT / TESTER ACCOUNTS listed in this
+     file, and this file is in a PUBLIC repository, so anyone can read those
+     passwords. Do not run seed_demo on a public deployment, or change every
+     seeded password (Django admin) immediately afterwards. If you do seed demo
+     data, skip the 6 GB HG002 FASTA with seed_demo --skip-sample-index.
   3. netlify.toml: replace the three YOUR-BACKEND.up.railway.app placeholders
      with the Railway domain, commit and push.
   4. Netlify: Add new site > Import from Git > this repo. Build settings come
