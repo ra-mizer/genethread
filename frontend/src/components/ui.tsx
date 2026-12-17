@@ -62,7 +62,7 @@ export function SavePrompt({ message, onYes, onNo, onCancel }: {
 
 export function Submenu({ children }: { children: ReactNode }) {
   return (
-    <div className="no-print bg-gt-lilac min-h-[47px] flex items-center gap-1 px-8 flex-wrap shrink-0" role="toolbar">
+    <div className="no-print bg-gt-lilac min-h-[47px] flex items-center gap-1 px-1 sm:px-3 md:px-8 flex-wrap shrink-0" role="toolbar">
       {children}
     </div>
   )
@@ -71,14 +71,14 @@ export function Submenu({ children }: { children: ReactNode }) {
 export function SubBtn({ children, ...rest }: React.ButtonHTMLAttributes<HTMLButtonElement>) {
   return (
     <button {...rest}
-      className={`hdr text-[16px] px-3 py-1.5 rounded-sm hover:bg-white/60 hover:text-gt-blue transition-colors flex items-center gap-1.5 ${rest.className ?? ''}`}>
+      className={`hdr text-[14px] md:text-[16px] px-2 md:px-3 py-1.5 rounded-sm hover:bg-white/60 hover:text-gt-blue transition-colors flex items-center gap-1.5 ${rest.className ?? ''}`}>
       {children}
     </button>
   )
 }
 
 export function Pipe() {
-  return <span aria-hidden className="mx-4 h-7 w-[2px] bg-gt-gray inline-block" />
+  return <span aria-hidden className="mx-1 md:mx-4 h-7 w-[2px] bg-gt-gray inline-block" />
 }
 
 export function Dropdown({ label, items }: { label: string; items: { label: string; onClick: () => void }[] }) {

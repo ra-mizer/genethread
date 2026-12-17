@@ -12,7 +12,7 @@ export default function SpreadCatalog() {
       <Submenu>
         <SubBtn onClick={() => navigate('/spreads/new')}><Plus className="w-4 h-4" />New Spread</SubBtn>
       </Submenu>
-      <div className="px-8 py-6">
+      <div className="px-3 sm:px-5 md:px-8 py-6">
         <RecentTiles kind="spread" title="Recent Spreads" />
         <SearchableList<Spread> endpoint="/spreads/" label="Search spreads:" placeholder="Spread number, name or case number"
           onOpen={(s) => navigate(`/spreads/${s.id}`)}

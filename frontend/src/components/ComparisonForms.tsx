@@ -69,11 +69,11 @@ export function NewComparisonModal({ onClose, onDone, leftId }: {
         <p className="text-[13px] mb-3">
           Compare two sequences’ STR markers (CODIS core loci) and, where both are FASTA files, their DNA letters at shared positions.
         </p>
-        <div className="grid grid-cols-2 gap-3 mb-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
           <SeqChoice label="Sample A" color="#005fa9" value={left} onPick={() => setPicking('left')} />
           <SeqChoice label="Sample B" color="#9a001c" value={right} onPick={() => setPicking('right')} />
         </div>
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <Field label="Hypothesis">
             <select className="field" value={hypothesis} onChange={(e) => setHypothesis(e.target.value as Hypothesis)}>
               {HYPOTHESES.map((h) => <option key={h.value} value={h.value}>{h.label}</option>)}

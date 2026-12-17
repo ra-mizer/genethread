@@ -1,4 +1,4 @@
-import { forwardRef, useImperativeHandle, useState } from 'react'
+import { forwardRef, useCallback, useImperativeHandle, useState } from 'react'
 import { Document, Page, pdfjs } from 'react-pdf'
 import 'react-pdf/dist/Page/AnnotationLayer.css'
 import 'react-pdf/dist/Page/TextLayer.css'
@@ -16,6 +16,15 @@ const CaseViewer = forwardRef<ViewerHandle, Props>(function CaseViewer({ id, too
   const { data: c, error } = useApi<Case>(`/cases/${id}/`)
   const [scale, setScale] = useState(1.1)
   const [pages, setPages] = useState(0)
+  // Fit to width on narrow screens: a US Letter page is 612 CSS px wide at scale 1, so the
+  // default 110% overflows a phone. Measured once when the PDF area mounts; zoom works from there.
+  const [fitted, setFitted] = useState(false)
+  const pdfArea = useCallback((el: HTMLDivElement | null) => {
+    if (!el || fitted) return
+    setFitted(true)
+    const avail = el.clientWidth - 24
+    if (avail < 612 * 1.1) setScale(Math.max(0.4, Math.floor((avail / 612) * 100) / 100))
+  }, [fitted])
   const zoomIn = () => setScale((s) => Math.min(3, +(s + 0.2).toFixed(2)))
   const zoomOut = () => setScale((s) => Math.max(0.4, +(s - 0.2).toFixed(2)))
   useImperativeHandle(ref, () => ({ isDirty: () => false, save: async () => {}, zoomIn, zoomOut }))
@@ -25,13 +34,13 @@ const CaseViewer = forwardRef<ViewerHandle, Props>(function CaseViewer({ id, too
   return (
     <div className="flex flex-col min-h-0 flex-1">
       {toolbar && (
-        <div className="no-print bg-gt-lilac flex items-center gap-2 px-8 py-1.5 border-t border-white/60" role="toolbar" aria-label="Case file zoom">
+        <div className="no-print bg-gt-lilac flex items-center gap-2 px-3 sm:px-5 md:px-8 py-1.5 border-t border-white/60" role="toolbar" aria-label="Case file zoom">
           <button className="link-caps text-[13px] flex items-center gap-1 px-2 py-1 hover:bg-white/60" onClick={zoomIn}><ZoomIn className="w-4 h-4" />Zoom in</button>
           <button className="link-caps text-[13px] flex items-center gap-1 px-2 py-1 hover:bg-white/60" onClick={zoomOut}><ZoomOut className="w-4 h-4" />Zoom out</button>
           <span className="text-[12px] ml-2">{Math.round(scale * 100)}%</span>
         </div>
       )}
-      <div className="px-10 py-4 grid grid-cols-[max-content_1fr_max-content_1fr] gap-x-5 gap-y-0.5 text-[14px]">
+      <div className="px-3 md:px-10 py-4 grid grid-cols-[max-content_1fr] md:grid-cols-[max-content_1fr_max-content_1fr] gap-x-5 gap-y-0.5 text-[14px]">
         <span className="font-bold">Case NO:</span><span className="text-tile-case-text font-bold">{c.case_number}</span>
         <span className="font-bold">Subject:</span><span>{c.subject_display || '—'}</span>
         <span className="font-bold">Title:</span><span>{c.title || '—'}</span>
@@ -40,10 +49,10 @@ const CaseViewer = forwardRef<ViewerHandle, Props>(function CaseViewer({ id, too
         <span className="font-bold">Case type:</span><span>{c.case_type || '—'}</span>
         <span className="font-bold">Legal basis:</span><span>{c.legal_basis || '—'}</span>
         <span className="font-bold">Received:</span><span>{fmtDate(c.created_at)}</span>
-        {c.has_file && <><span className="font-bold">File:</span><span className="col-span-3">{c.original_filename} · {fmtBytes(c.file_size)} · <span className="font-mono text-[11.5px]">SHA-256 {c.file_sha256}</span></span></>}
+        {c.has_file && <><span className="font-bold">File:</span><span className="md:col-span-3 break-all">{c.original_filename} · {fmtBytes(c.file_size)} · <span className="font-mono text-[11.5px]">SHA-256 {c.file_sha256}</span></span></>}
       </div>
-      {c.is_synthetic && <p className="mx-10 mb-2 link-caps text-[11px] bg-tile-case text-tile-case-text px-2 py-0.5 w-fit">Synthetic demo data</p>}
-      <div className="flex-1 overflow-auto bg-[#e9e7ec] p-6">
+      {c.is_synthetic && <p className="mx-3 md:mx-10 mb-2 link-caps text-[11px] bg-tile-case text-tile-case-text px-2 py-0.5 w-fit">Synthetic demo data</p>}
+      <div ref={pdfArea} className="flex-1 overflow-auto bg-[#e9e7ec] p-3 md:p-6">
         {c.has_file ? (
           <Document file={`/api/v1/cases/${c.id}/file/`} onLoadSuccess={({ numPages }) => setPages(numPages)}
             loading={<Spinner label="Loading case file…" />} error={<ErrorText>Could not display this PDF.</ErrorText>}

@@ -23,9 +23,9 @@ export default function Login() {
 
   return (
     <div className="min-h-full bg-white flex items-center justify-center p-6">
-      <div className="w-[380px]">
-        <img src="/logo.png" alt="GeneThread" className="w-[320px] mx-auto mb-8" />
-        <form onSubmit={submit} className="bg-white border-2 border-gt-sky shadow-[0_8px_30px_rgba(0,95,169,0.12)] px-8 pt-7 pb-8 flex flex-col gap-4" aria-label="Sign in">
+      <div className="w-full max-w-[380px]">
+        <img src="/logo.png" alt="GeneThread" className="w-[min(320px,80vw)] mx-auto mb-8" />
+        <form onSubmit={submit} className="bg-white border-2 border-gt-sky shadow-[0_8px_30px_rgba(0,95,169,0.12)] px-3 sm:px-5 md:px-8 pt-7 pb-8 flex flex-col gap-4" aria-label="Sign in">
           <h1 className="hdr text-center text-gt-blue text-[22px]">Sign in</h1>
           <label className="flex flex-col gap-1">
             <span className="link-caps text-[12px] font-bold">Username</span>

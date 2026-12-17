@@ -188,7 +188,7 @@ function RelationshipDialog({ rel, members, onSave, onDelete, onClose }: {
           </select>
         </Field>
         {isUnion && (
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <Field label="Marriage / union date"><input type="date" className="field" value={r.start_date ?? ''} onChange={(e) => setR({ ...r, start_date: e.target.value || null })} /></Field>
             <Field label="Divorce / end date"><input type="date" className="field" value={r.end_date ?? ''} onChange={(e) => setR({ ...r, end_date: e.target.value || null })} /></Field>
           </div>
@@ -209,7 +209,7 @@ function MemberPanel({ member, onChange, onDelete, onClose }: {
     (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => set(k, e.target.value)
   const date = (k: 'birth_date' | 'death_date') => (e: React.ChangeEvent<HTMLInputElement>) => set(k, e.target.value || null)
   return (
-    <aside aria-label="Family member details" className="absolute right-0 top-0 bottom-0 w-[330px] bg-white border-l-2 border-gt-lilac shadow-xl z-10 flex flex-col">
+    <aside aria-label="Family member details" className="absolute right-0 top-0 bottom-0 w-full sm:w-[330px] bg-white border-l-2 border-gt-lilac shadow-xl z-10 flex flex-col">
       <div className="flex items-center justify-between bg-gt-lilac px-4 py-2">
         <h3 className="hdr text-[15px]">Family member</h3>
         <button aria-label="Close member panel" onClick={onClose}><X className="w-4 h-4" /></button>
@@ -394,7 +394,7 @@ const Inner = forwardRef<ViewerHandle, Props>(function Inner({ id, toolbar = tru
   return (
     <div className="flex flex-col flex-1 min-h-[560px]">
       {toolbar && (
-        <div className="no-print bg-gt-lilac flex items-center gap-1 px-8 py-1.5 border-t border-white/60 flex-wrap" role="toolbar" aria-label="Tree tools">
+        <div className="no-print bg-gt-lilac flex items-center gap-1 px-3 sm:px-5 md:px-8 py-1.5 border-t border-white/60 flex-wrap" role="toolbar" aria-label="Tree tools">
           <button className={tb} onClick={addMember}><Plus className="w-4 h-4" />Add member</button>
           <button className={tb} onClick={() => flow.zoomIn()} aria-label="Zoom in"><ZoomIn className="w-4 h-4" />Zoom in</button>
           <button className={tb} onClick={() => flow.zoomOut()} aria-label="Zoom out"><ZoomOut className="w-4 h-4" />Zoom out</button>
@@ -406,7 +406,7 @@ const Inner = forwardRef<ViewerHandle, Props>(function Inner({ id, toolbar = tru
       )}
       <div className="flex items-center gap-3 px-6 py-2">
         <span className="hdr text-[14px]">{tree ? `Tree No. ${tree.number}` : 'New tree'}</span>
-        <input aria-label="Tree name" className="font-header text-[17px] border-b border-transparent hover:border-gt-lilac focus:border-gt-blue outline-none min-w-[260px]"
+        <input aria-label="Tree name" className="font-header text-[17px] border-b border-transparent hover:border-gt-lilac focus:border-gt-blue outline-none min-w-0 w-full sm:w-auto sm:min-w-[260px]"
           value={name} onChange={(e) => { setName(e.target.value); markDirty(true) }} />
         {tree?.is_synthetic && <span className="link-caps text-[10.5px] bg-tile-case text-tile-case-text px-2 py-0.5">Synthetic demo data</span>}
         <ErrorText>{error}</ErrorText>

@@ -76,9 +76,9 @@ export function SearchableList<T extends { id: string }>({ endpoint, placeholder
   useEffect(() => { if (refreshKey) reload() }, [refreshKey, reload])
   return (
     <section className="max-w-[1190px] mt-8">
-      <div className="flex items-center gap-3 mb-3">
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 mb-3">
         <label htmlFor={`search-${endpoint}`} className="hdr text-gt-blue text-[18px] whitespace-nowrap flex items-center gap-1.5"><Search className="w-[18px] h-[18px] shrink-0" aria-hidden="true" />{label}</label>
-        <input id={`search-${endpoint}`} className="field flex-1" placeholder={placeholder} value={q}
+        <input id={`search-${endpoint}`} className="field flex-1 min-w-[200px]" placeholder={placeholder} value={q}
           onChange={(e) => setQ(e.target.value)} />
       </div>
       <table className="w-full text-[13.5px] border-collapse">

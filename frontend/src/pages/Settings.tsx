@@ -39,9 +39,9 @@ export default function Settings() {
   }
 
   return (
-    <div className="px-8 py-6 max-w-[1100px]">
+    <div className="px-3 sm:px-5 md:px-8 py-6 max-w-[1100px]">
       <SectionTitle right={user.is_manager && <Btn onClick={() => setEditSelf(true)}>Edit my information</Btn>}>Account Information</SectionTitle>
-      <dl className="grid grid-cols-[180px_1fr] gap-y-1.5 text-[14px] pl-4 mb-10">
+      <dl className="grid grid-cols-[100px_1fr] sm:grid-cols-[180px_1fr] gap-y-1.5 text-[14px] pl-4 mb-10">
         <dt className="font-bold">Name</dt><dd>{user.first_name} {user.last_name}</dd>
         <dt className="font-bold">Username</dt><dd>{user.username}</dd>
         <dt className="font-bold">Email</dt><dd>{user.email || '—'}</dd>

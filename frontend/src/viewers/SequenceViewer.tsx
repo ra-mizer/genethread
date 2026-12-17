@@ -268,7 +268,7 @@ function EditSequenceModal({ seq, onClose, onSaved }: { seq: Sequence; onClose: 
   return (
     <Modal title={`Edit Sequence No. ${seq.number}`} onClose={onClose} wide
       footer={<><Btn variant="ghost" onClick={onClose}>Cancel</Btn><Btn variant="primary" onClick={save}>Save</Btn></>}>
-      <div className="grid grid-cols-2 gap-3">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <Field label="Subject first name"><input className="field" value={f.subject_first_name} onChange={set('subject_first_name')} /></Field>
         <Field label="Subject last name"><input className="field" value={f.subject_last_name} onChange={set('subject_last_name')} /></Field>
         <Field label="Case"><CaseSelect value={f.case} onChange={(v) => setF((p) => ({ ...p, case: v }))} /></Field>
@@ -281,7 +281,7 @@ function EditSequenceModal({ seq, onClose, onSaved }: { seq: Sequence; onClose: 
         <Field label="Sample collection date"><input type="date" className="field" value={f.collection_date} onChange={set('collection_date')} /></Field>
         <Field label="Date received"><input type="date" className="field" value={f.received_date} onChange={set('received_date')} /></Field>
         <Field label="Reference build"><input className="field" value={f.reference_build} onChange={set('reference_build')} /></Field>
-        <div className="col-span-2"><Field label="Sequence data details"><textarea className="field h-28" value={f.details} onChange={set('details')} /></Field></div>
+        <div className="sm:col-span-2"><Field label="Sequence data details"><textarea className="field h-28" value={f.details} onChange={set('details')} /></Field></div>
       </div>
       <ErrorText>{error}</ErrorText>
     </Modal>

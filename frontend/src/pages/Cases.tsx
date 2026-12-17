@@ -24,7 +24,7 @@ export default function CasesPage() {
         <SubBtn disabled={!id} onClick={() => navigate('/cases')}><X className="w-4 h-4" />Close</SubBtn>
       </Submenu>
       {id ? <CaseViewer key={id} id={id} ref={viewer} /> : (
-        <div className="px-8 py-6">
+        <div className="px-3 sm:px-5 md:px-8 py-6">
           <RecentTiles kind="case" title="Recent Cases" />
           <SearchableList<Case> endpoint="/cases/" label="Search cases:" placeholder="Case number, subject name, title, agency"
             onOpen={(c) => navigate(`/cases/${c.id}`)}

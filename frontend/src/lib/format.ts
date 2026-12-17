@@ -24,7 +24,7 @@ export const kindRoute: Record<Kind, string> = {
   tree: '/trees',
   note: '/notes',
   spread: '/spreads',
-  comparison: '/sequences/comparisons',
+  comparison: '/comparisons',
 }
 
 export function recordPath(kind: Kind, id: string) {

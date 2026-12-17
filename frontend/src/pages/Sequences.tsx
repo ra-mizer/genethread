@@ -20,11 +20,11 @@ export default function SequencesPage() {
         <SubBtn onClick={() => setParams({ upload: '1' })}><Upload className="w-4 h-4" />Upload Sequence</SubBtn>
         <SubBtn onClick={() => setPicker(true)}><FolderOpen className="w-4 h-4" />Open Sequence</SubBtn>
         <SubBtn disabled={!id} onClick={() => navigate('/sequences')}><X className="w-4 h-4" />Close</SubBtn>
-        <SubBtn className="ml-auto" onClick={() => navigate(id ? `/sequences/comparisons/new?left=${id}` : '/sequences/comparisons/new')}><GitCompareArrows className="w-4 h-4" />{id ? 'Compare This Sequence' : 'New Comparison'}</SubBtn>
-        <SubBtn onClick={() => navigate('/sequences/comparisons')}><ListTree className="w-4 h-4" />Comparisons</SubBtn>
+        <SubBtn className="ml-auto" onClick={() => navigate(id ? `/comparisons/new?left=${id}` : '/comparisons/new')}><GitCompareArrows className="w-4 h-4" />{id ? 'Compare This Sequence' : 'New Comparison'}</SubBtn>
+        <SubBtn onClick={() => navigate('/comparisons')}><ListTree className="w-4 h-4" />Comparisons</SubBtn>
       </Submenu>
       {id ? <SequenceViewer key={id} id={id} /> : (
-        <div className="px-8 py-6">
+        <div className="px-3 sm:px-5 md:px-8 py-6">
           <RecentTiles kind="sequence" title="Recent Sequences" />
           <SearchableList<Sequence> endpoint="/sequences/" label="Search sequences:" placeholder="Sequence number, subject name, CODIS Specimen ID, case number"
             onOpen={(s) => navigate(`/sequences/${s.id}`)}

@@ -109,6 +109,18 @@ input, select, textarea { font: inherit; color: inherit; }
 .react-flow { font-family: var(--font-body); }
 .react-flow__edge-textbg { fill: #ffffff; }
 
+/* Phones / small tablets: wide data tables scroll sideways inside their own box
+   instead of stretching the page. Desktop layout is unchanged. */
+@media (max-width: 767px) {
+  main table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  main th { white-space: nowrap; }
+}
+
 @media print {
   .no-print { display: none !important; }
 }

@@ -44,7 +44,7 @@ const NoteEditor = forwardRef<ViewerHandle, Props>(function NoteEditor({ id, onC
   const editor = useEditor({
     extensions: [StarterKit, Markdown.configure({ html: false, tightLists: true, linkify: true, breaks: false })],
     content: '',
-    editorProps: { attributes: { class: 'note-prose min-h-[50vh] px-9 py-5', 'aria-label': 'Note content' } },
+    editorProps: { attributes: { class: 'note-prose min-h-[50vh] px-3 md:px-9 py-5', 'aria-label': 'Note content' } },
     onUpdate: () => markDirty(true),
   })
 
@@ -143,8 +143,8 @@ const NoteEditor = forwardRef<ViewerHandle, Props>(function NoteEditor({ id, onC
           </a>
         )}
       </div>
-      <div className="flex items-center gap-4 px-9 pt-4 flex-wrap">
-        <input aria-label="Note title" className="font-header text-[22px] flex-1 min-w-[240px] border-b border-transparent hover:border-gt-lilac focus:border-gt-blue outline-none"
+      <div className="flex items-center gap-4 px-3 md:px-9 pt-4 flex-wrap">
+        <input aria-label="Note title" className="font-header text-[22px] flex-1 min-w-0 sm:min-w-[240px] border-b border-transparent hover:border-gt-lilac focus:border-gt-blue outline-none"
           value={title} onChange={(e) => { setTitle(e.target.value); markDirty(true) }} />
         <label className="flex items-center gap-2 text-[12.5px]">
           <span className="link-caps">Case</span>
@@ -153,7 +153,7 @@ const NoteEditor = forwardRef<ViewerHandle, Props>(function NoteEditor({ id, onC
         {note && <span className="text-[12px] italic text-gt-gray/70">Saved {fmtDate(note.updated_at)}</span>}
       </div>
       {note?.archived_at && (
-        <p role="status" className="mx-9 mt-3 px-3 py-2 bg-tile-case text-tile-case-text text-[13px]">
+        <p role="status" className="mx-3 md:mx-9 mt-3 px-3 py-2 bg-tile-case text-tile-case-text text-[13px]">
           This note is in the archive and will be permanently deleted on {fmtDate(note.purge_at)}.
           Restore it from Notes &gt; Archive to keep it.
         </p>
@@ -161,7 +161,7 @@ const NoteEditor = forwardRef<ViewerHandle, Props>(function NoteEditor({ id, onC
       <ErrorText>{error}</ErrorText>
       {loading && <Spinner label="Loading note…" />}
       {sourceMode ? (
-        <textarea aria-label="Markdown source" className="font-mono text-[13px] flex-1 min-h-[50vh] mx-9 my-4 p-3 border border-gt-lilac outline-none"
+        <textarea aria-label="Markdown source" className="font-mono text-[13px] flex-1 min-h-[50vh] mx-3 md:mx-9 my-4 p-3 border border-gt-lilac outline-none"
           value={source} onChange={(e) => { setSource(e.target.value); markDirty(true) }} />
       ) : (
         <EditorContent editor={editor} className={`flex-1 ${loading ? 'invisible' : ''}`} />

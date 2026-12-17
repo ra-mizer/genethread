@@ -53,7 +53,7 @@ function BlankTab({ onAdd, onCreate }: { onAdd: (k: Kind) => void; onCreate: (wh
       <div className="text-center max-w-[560px]">
         <p className="hdr text-gt-blue text-[19px] mb-2">Blank tab</p>
         <p className="mb-6 text-[13.5px]">Add something to this spread. The first thing you add replaces this blank tab.</p>
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <Btn onClick={() => onAdd('sequence')}>Add sequence</Btn>
           <Btn onClick={() => onAdd('case')}>Add case</Btn>
           <Btn onClick={() => onAdd('note')}>Add note</Btn>
@@ -255,7 +255,7 @@ export default function SpreadView() {
               onDrop={() => onDrop(t.id)}
               onClick={() => setActive(t.id)}
               onAuxClick={(e) => { if (e.button === 1) { if (dirtyTabs.has(t.id)) setCloseTabPrompt(t.id); else removeTab(t.id) } }}
-              className={`${isActive ? st.active : st.base} min-w-[162px] px-4 h-[26px] rounded-t-[7px] border border-gt-gray/40 border-b-0 font-bold link-caps text-[13px] whitespace-nowrap cursor-grab active:cursor-grabbing ${isActive ? 'relative top-px' : 'opacity-95 hover:opacity-100'}`}>
+              className={`${isActive ? st.active : st.base} min-w-[110px] md:min-w-[162px] px-4 h-[26px] rounded-t-[7px] border border-gt-gray/40 border-b-0 font-bold link-caps text-[13px] whitespace-nowrap cursor-grab active:cursor-grabbing ${isActive ? 'relative top-px' : 'opacity-95 hover:opacity-100'}`}>
               {t.title}{dirtyTabs.has(t.id) ? ' •' : ''}
             </button>
           )

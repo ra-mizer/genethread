@@ -37,7 +37,7 @@ export default function TreesPage() {
         <TreeEditor key={id ?? 'new'} ref={editor} id={id ?? null} toolbar={false} onDirtyChange={setDirty}
           onCreated={(t) => { setDirty(false); navigate(`/trees/${t.id}`, { replace: true }) }} />
       ) : (
-        <div className="px-8 py-6">
+        <div className="px-3 sm:px-5 md:px-8 py-6">
           <RecentTiles kind="tree" title="Recent Trees" />
           <SearchableList<Tree> endpoint="/trees/" label="Search trees:" placeholder="Tree number, tree name, member name, case number"
             onOpen={(t) => navigate(`/trees/${t.id}`)}

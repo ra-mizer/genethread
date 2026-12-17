@@ -36,11 +36,11 @@ const topics: [string, string[]][] = [
 
 export default function Help() {
   return (
-    <div className="px-8 py-6 max-w-[980px]">
+    <div className="px-3 sm:px-5 md:px-8 py-6 max-w-[980px]">
       {topics.map(([title, items]) => (
         <section key={title} className="mb-8">
           <SectionTitle>{title}</SectionTitle>
-          <ul className="list-disc pl-10 space-y-1.5 text-[14px]">{items.map((t) => <li key={t}>{t}</li>)}</ul>
+          <ul className="list-disc pl-3 md:pl-10 space-y-1.5 text-[14px]">{items.map((t) => <li key={t}>{t}</li>)}</ul>
         </section>
       ))}
     </div>

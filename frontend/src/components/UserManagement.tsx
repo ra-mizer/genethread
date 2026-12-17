@@ -115,14 +115,14 @@ export function UserDialog({ user, isSelf, onClose, onSaved }: {
       <Btn variant="primary" type="submit" form="user-dialog-form" disabled={saving}>{saving ? 'Saving…' : creating ? 'Create user' : 'Save'}</Btn>
     </>}>
       <form id="user-dialog-form" onSubmit={submit} className="flex flex-col gap-3">
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <Field label="First name"><input className="field" value={form.first_name} onChange={set('first_name')} autoComplete="off" /></Field>
           <Field label="Last name"><input className="field" value={form.last_name} onChange={set('last_name')} autoComplete="off" /></Field>
         </div>
         <Field label="Username"><input className="field" value={form.username} onChange={set('username')} required autoComplete="off" /></Field>
         <Field label="Email"><input className="field" type="email" value={form.email} onChange={set('email')} autoComplete="off" /></Field>
         {!isSelf && (
-          <div className="grid grid-cols-2 gap-3 items-end">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 items-end">
             <Field label="Role">
               <select className="field" value={form.role} onChange={set('role')}>
                 <option value="user">User</option>
@@ -141,7 +141,7 @@ export function UserDialog({ user, isSelf, onClose, onSaved }: {
           <legend className="text-[13px] font-bold px-1">{creating ? 'Initial password' : 'New password'}</legend>
           {!creating && <p className="text-[12px] text-gt-gray/80 mb-2">Leave blank to keep the current password.
             {user?.pending_password_request && ' Setting one completes this user\'s pending password request.'}</p>}
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <Field label="Password"><input className="field" type="password" value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="new-password" /></Field>
             <Field label="Confirm password"><input className="field" type="password" value={confirm} onChange={(e) => setConfirm(e.target.value)} autoComplete="new-password" /></Field>
           </div>

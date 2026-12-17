@@ -35,7 +35,7 @@ function SideCard({ label, color, side, onOpenSequence }: {
     ? <button className="text-gt-blue font-bold hover:text-gt-purple" onClick={() => onOpenSequence(side.id, side.number)}>Sequence No. {side.number}</button>
     : <Link className="text-gt-blue font-bold hover:text-gt-purple" to={`/sequences/${side.id}`}>Sequence No. {side.number}</Link>
   return (
-    <div className="flex-1 min-w-[260px] border border-gt-lilac bg-white">
+    <div className="flex-1 min-w-0 basis-full md:basis-0 md:min-w-[260px] border border-gt-lilac bg-white">
       <div className="px-3 py-1 text-white link-caps text-[12px] font-bold" style={{ background: color }}>{label}</div>
       <div className="px-3 py-2 text-[13.5px] leading-6">
         <div>{seqLink}</div>
@@ -203,7 +203,7 @@ function ContigStrip({ c }: { c: PositionContig }) {
   return (
     <div className="flex items-center gap-3 text-[12.5px]">
       <div className="w-56 shrink-0 truncate font-mono" title={c.name}>{c.name}</div>
-      <div className="flex-1 flex h-4 border border-gt-gray/30 min-w-[240px]" role="img"
+      <div className="flex-1 flex h-4 border border-gt-gray/30 min-w-[140px] md:min-w-[240px]" role="img"
         aria-label={`${c.name}: ${called ? ((c.same / called) * 100).toFixed(1) : 0}% identity at sampled positions`}>
         {c.bins.map((b) => (
           <div key={b.start} className="flex-1" style={{ background: identityColor(b.same, b.diff) }}

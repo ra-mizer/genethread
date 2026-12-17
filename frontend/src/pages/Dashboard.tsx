@@ -19,14 +19,14 @@ export default function Dashboard() {
     .filter((g) => g.rows.length)
 
   return (
-    <div className="px-8 py-6">
+    <div className="px-3 sm:px-5 md:px-8 py-6">
       <RecentTiles />
-      <div className="flex items-center gap-2 mt-11 max-w-[1210px] pl-6">
-        <label htmlFor="db-search" className="hdr text-gt-blue text-[20px] whitespace-nowrap flex items-center gap-1.5"><Search className="w-5 h-5 shrink-0" aria-hidden="true" />Search database:</label>
-        <input id="db-search" className="field flex-1 !py-1" value={q} onChange={(e) => setQ(e.target.value)}
+      <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5 mt-8 md:mt-11 max-w-[1210px] md:pl-6">
+        <label htmlFor="db-search" className="hdr text-gt-blue text-[17px] md:text-[20px] whitespace-nowrap flex items-center gap-1.5"><Search className="w-5 h-5 shrink-0" aria-hidden="true" />Search database:</label>
+        <input id="db-search" className="field flex-1 min-w-[200px] !py-1" value={q} onChange={(e) => setQ(e.target.value)}
           placeholder="Case number, sequence ID, tree ID, spread ID, last name, first name…" />
       </div>
-      <div className="max-w-[1210px] pl-6 mt-5" aria-live="polite">
+      <div className="max-w-[1210px] md:pl-6 mt-5" aria-live="polite">
         {dq && loading && <Spinner label="Searching…" />}
         {dq && data && !groups.length && <p className="italic text-gt-gray/70 pl-2">No records match “{dq}”.</p>}
         {groups.map((g) => (

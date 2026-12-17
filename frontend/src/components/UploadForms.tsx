@@ -40,8 +40,8 @@ export function UploadSequenceModal({ onClose, onDone }: { onClose: () => void; 
 
   return (
     <Modal title="Upload Sequence" onClose={onClose} wide>
-      <form onSubmit={submit} className="grid grid-cols-2 gap-3">
-        <div className="col-span-2">
+      <form onSubmit={submit} className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div className="sm:col-span-2">
           <Field label="Sequence file *">
             <input type="file" accept={SEQ_ACCEPT} onChange={(e) => setFile(e.target.files?.[0] ?? null)} />
           </Field>
@@ -67,10 +67,10 @@ export function UploadSequenceModal({ onClose, onDone }: { onClose: () => void; 
         </Field>
         <Field label="DNA type"><input className="field" placeholder="e.g. Epithelial, Blood, Saliva" onChange={set('dna_type')} /></Field>
         <Field label="Reference build"><input className="field" placeholder="e.g. GRCh38" onChange={set('reference_build')} /></Field>
-        <div className="col-span-2">
+        <div className="sm:col-span-2">
           <Field label="Sequence data details"><textarea className="field h-20" onChange={set('details')} /></Field>
         </div>
-        <div className="col-span-2">
+        <div className="sm:col-span-2">
           <ErrorText>{error}</ErrorText>
           {progress !== null && (
             <div className="h-2 bg-gt-lilac" aria-label="Upload progress">
@@ -78,7 +78,7 @@ export function UploadSequenceModal({ onClose, onDone }: { onClose: () => void; 
             </div>
           )}
         </div>
-        <div className="col-span-2 flex justify-end gap-2">
+        <div className="sm:col-span-2 flex justify-end gap-2">
           <Btn type="button" variant="ghost" onClick={onClose}>Cancel</Btn>
           <Btn type="submit" variant="primary" disabled={progress !== null}>Upload</Btn>
         </div>
@@ -107,8 +107,8 @@ export function UploadCaseModal({ onClose, onDone }: { onClose: () => void; onDo
 
   return (
     <Modal title="Upload Case File" onClose={onClose} wide>
-      <form onSubmit={submit} className="grid grid-cols-2 gap-3">
-        <div className="col-span-2">
+      <form onSubmit={submit} className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div className="sm:col-span-2">
           <Field label="Case file (PDF)">
             <input type="file" accept="application/pdf,.pdf" onChange={(e) => setFile(e.target.files?.[0] ?? null)} />
           </Field>
@@ -121,9 +121,9 @@ export function UploadCaseModal({ onClose, onDone }: { onClose: () => void; onDo
         <Field label="Jurisdiction"><input className="field" onChange={set('jurisdiction')} /></Field>
         <Field label="Case type"><input className="field" onChange={set('case_type')} /></Field>
         <Field label="Legal basis / authorization"><input className="field" onChange={set('legal_basis')} /></Field>
-        <div className="col-span-2"><Field label="Description"><textarea className="field h-20" onChange={set('description')} /></Field></div>
-        <div className="col-span-2"><ErrorText>{error}</ErrorText></div>
-        <div className="col-span-2 flex justify-end gap-2">
+        <div className="sm:col-span-2"><Field label="Description"><textarea className="field h-20" onChange={set('description')} /></Field></div>
+        <div className="sm:col-span-2"><ErrorText>{error}</ErrorText></div>
+        <div className="sm:col-span-2 flex justify-end gap-2">
           <Btn type="button" variant="ghost" onClick={onClose}>Cancel</Btn>
           <Btn type="submit" variant="primary" disabled={busy}>{busy ? 'Uploading…' : 'Upload'}</Btn>
         </div>

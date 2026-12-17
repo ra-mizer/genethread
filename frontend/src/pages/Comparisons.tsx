@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
 import { useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom'
-import { ArrowLeft, FolderOpen, GitCompareArrows, X } from 'lucide-react'
+import { FolderOpen, GitCompareArrows, X } from 'lucide-react'
 import type { Comparison, ViewerHandle } from '../lib/types'
 import { fmtDate } from '../lib/format'
 import { RecentTiles, RecordPicker, SearchableList } from '../components/Records'
@@ -8,7 +8,7 @@ import { Submenu, SubBtn } from '../components/ui'
 import { NewComparisonModal } from '../components/ComparisonForms'
 import ComparisonViewer from '../viewers/ComparisonViewer'
 
-/** Sequence Library > Comparisons: list, create (/sequences/comparisons/new) and view. */
+/** Comparison Catalog: list, create (/comparisons/new) and view (/comparisons/:id). */
 export default function ComparisonsPage() {
   const { id } = useParams()
   const location = useLocation()
@@ -22,17 +22,16 @@ export default function ComparisonsPage() {
   return (
     <div className="flex flex-col flex-1 min-h-0">
       <Submenu>
-        <SubBtn onClick={() => navigate('/sequences')}><ArrowLeft className="w-4 h-4" />Sequence Library</SubBtn>
-        <SubBtn onClick={() => navigate('/sequences/comparisons/new')}><GitCompareArrows className="w-4 h-4" />New Comparison</SubBtn>
+        <SubBtn onClick={() => navigate('/comparisons/new')}><GitCompareArrows className="w-4 h-4" />New Comparison</SubBtn>
         <SubBtn onClick={() => setPicker(true)}><FolderOpen className="w-4 h-4" />Open Comparison</SubBtn>
-        <SubBtn disabled={!showId} onClick={() => navigate('/sequences/comparisons')}><X className="w-4 h-4" />Close</SubBtn>
+        <SubBtn disabled={!showId} onClick={() => navigate('/comparisons')}><X className="w-4 h-4" />Close</SubBtn>
       </Submenu>
       {showId ? <ComparisonViewer key={showId} ref={viewer} id={showId} /> : (
-        <div className="px-8 py-6">
+        <div className="px-3 sm:px-5 md:px-8 py-6">
           <RecentTiles kind="comparison" title="Recent Comparisons" />
           <SearchableList<Comparison> endpoint="/comparisons/" label="Search comparisons:"
             placeholder="Comparison or sequence number, subject name, CODIS Specimen ID, case number"
-            onOpen={(c) => navigate(`/sequences/comparisons/${c.id}`)}
+            onOpen={(c) => navigate(`/comparisons/${c.id}`)}
             columns={[
               { head: 'No.', cell: (c) => c.number, className: 'w-16' },
               { head: 'Name', cell: (c) => c.name },
@@ -46,9 +45,9 @@ export default function ComparisonsPage() {
         </div>
       )}
       {picker && <RecordPicker kind="comparison" title="Open Comparison" onClose={() => setPicker(false)}
-        onPick={(r) => { setPicker(false); navigate(`/sequences/comparisons/${r.id}`) }} />}
-      {creating && <NewComparisonModal leftId={params.get('left')} onClose={() => navigate('/sequences/comparisons')}
-        onDone={(c) => navigate(`/sequences/comparisons/${c.id}`, { replace: true })} />}
+        onPick={(r) => { setPicker(false); navigate(`/comparisons/${r.id}`) }} />}
+      {creating && <NewComparisonModal leftId={params.get('left')} onClose={() => navigate('/comparisons')}
+        onDone={(c) => navigate(`/comparisons/${c.id}`, { replace: true })} />}
     </div>
   )
 }

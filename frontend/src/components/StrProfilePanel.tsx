@@ -42,7 +42,7 @@ export function StrProfilePanel({ seq, canEdit, onChanged, onOpenComparison }: {
         <h3 className="hdr text-gt-blue text-[19px]">STR Profile</h3>
         <span className="text-[12.5px] text-gt-gray">CODIS 20 core loci + Amelogenin{has ? ` · ${seq.str_profile_source} · ${fmtDate(seq.str_profile_updated_at)}` : ''}</span>
         <div className="ml-auto flex gap-2 no-print">
-          <Link to={`/sequences/comparisons/new?left=${seq.id}`}><Btn><GitCompareArrows className="w-3.5 h-3.5 inline mr-1" />Compare with…</Btn></Link>
+          <Link to={`/comparisons/new?left=${seq.id}`}><Btn><GitCompareArrows className="w-3.5 h-3.5 inline mr-1" />Compare with…</Btn></Link>
           {has && <a href={`/api/v1/sequences/${seq.id}/str-profile/?download=1`}><Btn><Download className="w-3.5 h-3.5 inline mr-1" />CSV</Btn></a>}
           {canEdit && <>
             <input ref={file} type="file" accept=".csv,.tsv,.txt" className="hidden" onChange={(e) => { const f = e.target.files?.[0]; if (f) upload(f) }} />
@@ -75,7 +75,7 @@ export function StrProfilePanel({ seq, canEdit, onChanged, onOpenComparison }: {
               <li key={c.id}>
                 {onOpenComparison
                   ? <button className="text-gt-blue hover:text-gt-purple font-bold" onClick={() => onOpenComparison(c.id, c.number)}>Comparison No. {c.number}</button>
-                  : <Link className="text-gt-blue hover:text-gt-purple font-bold" to={`/sequences/comparisons/${c.id}`}>Comparison No. {c.number}</Link>}
+                  : <Link className="text-gt-blue hover:text-gt-purple font-bold" to={`/comparisons/${c.id}`}>Comparison No. {c.number}</Link>}
                 {' '}· {c.name} · {c.hypothesis_display}{c.share_any ? ` · ${c.share_any} loci sharing` : ''}
               </li>
             ))}

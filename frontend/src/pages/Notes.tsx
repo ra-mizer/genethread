@@ -100,7 +100,7 @@ export default function NotesPage() {
         <NoteEditor key={id ?? 'new'} ref={editor} id={id ?? null} onDirtyChange={setDirty}
           onCreated={(n) => { setDirty(false); navigate(`/notes/${n.id}`, { replace: true }) }} />
       ) : showArchive ? (
-        <div className="px-8 py-6">
+        <div className="px-3 sm:px-5 md:px-8 py-6">
           <SectionTitle>Notes Archive</SectionTitle>
           <p className="text-[13px] mb-2 max-w-[1190px]">
             Archived items are kept for {archiveDays} days and can be restored at any time before then. After that they are
@@ -126,7 +126,7 @@ export default function NotesPage() {
             ]} />
         </div>
       ) : (
-        <div className="px-8 py-6">
+        <div className="px-3 sm:px-5 md:px-8 py-6">
           <RecentTiles kind="note" title="Recent Notes" refreshKey={refresh} />
           <ErrorText>{error}</ErrorText>
           <SearchableList<Note> endpoint="/notes/" label="Search notes:" placeholder="Title, content or case number"

@@ -9,6 +9,12 @@ import SpreadView from './pages/SpreadView'
 import NotesPage from './pages/Notes'
 import SequencesPage from './pages/Sequences'
 import ComparisonsPage from './pages/Comparisons'
+
+/** /sequences/comparisons[/...] -> /comparisons[/...], keeping the id and query string. */
+function LegacyComparisonRedirect() {
+  const { pathname, search } = useLocation()
+  return <Navigate to={pathname.replace(/^\/sequences\/comparisons/, '/comparisons') + search} replace />
+}
 import CasesPage from './pages/Cases'
 import TreesPage from './pages/Trees'
 import Settings from './pages/Settings'
@@ -41,9 +47,12 @@ const router = createBrowserRouter([
           { path: '/notes', element: <NotesPage /> },
           { path: '/notes/:id', element: <NotesPage /> },
           { path: '/sequences', element: <SequencesPage /> },
-          { path: '/sequences/comparisons', element: <ComparisonsPage /> },
-          { path: '/sequences/comparisons/new', element: <ComparisonsPage /> },
-          { path: '/sequences/comparisons/:id', element: <ComparisonsPage /> },
+          { path: '/comparisons', element: <ComparisonsPage /> },
+          { path: '/comparisons/new', element: <ComparisonsPage /> },
+          { path: '/comparisons/:id', element: <ComparisonsPage /> },
+          // Old addresses (before the Comparison Catalog had its own menu entry).
+          { path: '/sequences/comparisons/*', element: <LegacyComparisonRedirect /> },
+          { path: '/sequences/comparisons', element: <LegacyComparisonRedirect /> },
           { path: '/sequences/:id', element: <SequencesPage /> },
           { path: '/cases', element: <CasesPage /> },
           { path: '/cases/:id', element: <CasesPage /> },
